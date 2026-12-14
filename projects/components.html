@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connected Component Finder — Mickey Mpofu</title>
+<meta name="description" content="Case study: a C++ image-processing program that finds connected regions in PGM and PPM images using breadth-first search, with ownership tests.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f17" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23176b58'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EMM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill: var(--muted)"/>
+    </marker>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="container nav-wrap">
+    <a class="brand" href="../index.html" aria-label="Mickey Mpofu — home">MM<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#courses">Courses</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<main class="container">
+
+  <a class="back-link" href="../index.html#projects">All projects</a>
+
+  <header class="project-hero">
+    <p class="eyebrow">C++ · Algorithms · Image processing</p>
+    <h1>Connected Component Finder</h1>
+    <p class="hook">
+      An image-processing program that identifies connected regions in PGM and PPM images,
+      with size filtering, bounding boxes and tests for C++ ownership behaviour.
+    </p>
+    <div class="project-meta">
+      <span class="course-tag">CSC3022F · 2025</span>
+      <div class="tags">
+        <span>C++</span><span>BFS</span><span>RAII</span><span>Make</span>
+      </div>
+    </div>
+    <div class="project-actions">
+      <a class="button primary" href="https://github.com/micjo134/Detect-Objects-in-Imagae" target="_blank" rel="noopener noreferrer">View source code ↗</a>
+    </div>
+  </header>
+
+  <div class="project-content">
+
+    <section class="pc-section">
+      <h2>Problem</h2>
+      <p>
+        Connected-component labelling is a clean algorithm with messy implementation details:
+        memory ownership, large images, and noise regions that should be filtered out. It is a
+        good test of whether C++ is written carefully or just written.
+      </p>
+    </section>
+
+    <section class="pc-section">
+      <h2>Solution</h2>
+      <p>
+        Breadth-first search labels each region. Copy and move constructors plus assignment
+        operators manage image memory safely, and unit tests exercise both the algorithm and
+        the ownership behaviour.
+      </p>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 300" role="img" aria-labelledby="dg-cc-title">
+          <title id="dg-cc-title">A greyscale image goes through BFS traversal to produce labelled connected components.</title>
+          <rect class="dg-box" x="30" y="70" width="170" height="160" rx="14"/>
+          <text class="dg-label" x="115" y="58" text-anchor="middle">input image</text>
+
+          <rect class="dg-box" x="73" y="115" width="84" height="70"/>
+          <path class="dg-grid" d="M87 115 V185 M101 115 V185 M115 115 V185 M129 115 V185 M143 115 V185"/>
+          <path class="dg-grid" d="M73 129 H157 M73 143 H157 M73 157 H157 M73 171 H157"/>
+          <rect class="dg-px-in" x="88" y="130" width="12" height="12"/>
+          <rect class="dg-px-in" x="102" y="130" width="12" height="12"/>
+          <rect class="dg-px-in" x="88" y="144" width="12" height="12"/>
+          <rect class="dg-px-in" x="102" y="144" width="12" height="12"/>
+          <rect class="dg-px-in" x="130" y="144" width="12" height="12"/>
+          <rect class="dg-px-in" x="130" y="158" width="12" height="12"/>
+          <rect class="dg-px-in" x="144" y="158" width="12" height="12"/>
+
+          <path class="dg-line" d="M205 150 H345" marker-end="url(#arrow)"/>
+          <text class="dg-label" x="275" y="138" text-anchor="middle">BFS</text>
+
+          <rect class="dg-box" x="350" y="70" width="170" height="160" rx="14"/>
+          <text class="dg-label" x="435" y="58" text-anchor="middle">labelled components</text>
+
+          <rect class="dg-box" x="393" y="115" width="84" height="70"/>
+          <path class="dg-grid" d="M407 115 V185 M421 115 V185 M435 115 V185 M449 115 V185 M463 115 V185"/>
+          <path class="dg-grid" d="M393 129 H477 M393 143 H477 M393 157 H477 M393 171 H477"/>
+          <rect class="dg-px-a" x="408" y="130" width="12" height="12"/>
+          <rect class="dg-px-a" x="422" y="130" width="12" height="12"/>
+          <rect class="dg-px-a" x="408" y="144" width="12" height="12"/>
+          <rect class="dg-px-a" x="422" y="144" width="12" height="12"/>
+          <rect class="dg-px-b" x="450" y="144" width="12" height="12"/>
+          <rect class="dg-px-b" x="450" y="158" width="12" height="12"/>
+          <rect class="dg-px-b" x="464" y="158" width="12" height="12"/>
+
+          <rect class="dg-box-accent" x="545" y="70" width="155" height="160" rx="14"/>
+          <text class="dg-label" x="622" y="110" text-anchor="middle">BFS traversal</text>
+          <text class="dg-label" x="622" y="138" text-anchor="middle">copy &amp; move</text>
+          <text class="dg-label" x="622" y="166" text-anchor="middle">bounding boxes</text>
+          <text class="dg-label" x="622" y="194" text-anchor="middle">unit tests</text>
+
+          <text class="dg-label" x="360" y="292" text-anchor="middle">Copy, move and assignment are exercised by tests to catch shallow-copy and double-free bugs.</text>
+        </svg>
+        <figcaption>BFS labels each region; ownership semantics are tested rather than assumed.</figcaption>
+      </figure>
+    </section>
+
+    <section class="pc-section">
+      <h2>Challenges &amp; learnings</h2>
+      <ul>
+        <li>
+          <strong>Ownership bugs.</strong> A default copy constructor would shallow-copy image
+          data and double-free. Copy-and-swap fixed assignment and made exception safety easy.
+        </li>
+        <li>
+          <strong>Recursion limits.</strong> A recursive flood fill overflowed the stack on
+          large images. BFS with an explicit queue removed the limit.
+        </li>
+        <li>
+          <strong>Noise regions.</strong> Size filtering and bounding boxes made the output
+          usable instead of just technically correct.
+        </li>
+      </ul>
+    </section>
+
+    <section class="pc-section">
+      <h2>Impact &amp; results</h2>
+      <p>
+        Connected regions are identified across the test images, with size filtering and
+        bounding boxes applied. Copy and move tests confirm there is no double-free or
+        shallow-copy bug in the ownership code.
+      </p>
+    </section>
+  </div>
+
+  <nav class="project-nav" aria-label="Project navigation">
+    <a class="prev" href="battleship.html">
+      <span>Previous project</span>
+      <strong>← Networked Battleship</strong>
+    </a>
+    <a class="next" href="sliding.html">
+      <span>Next project</span>
+      <strong>Sliding Puzzle Generator →</strong>
+    </a>
+  </nav>
+
+  <footer>
+    <span>© <span id="year"></span> Mickey Mpofu</span>
+
+  </footer>
+</main>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

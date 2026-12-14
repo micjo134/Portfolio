@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sliding Puzzle Generator — Mickey Mpofu</title>
+<meta name="description" content="Case study: a C++ command-line tool that turns a greyscale image into a sliding-tile puzzle, generating valid random moves and saving each state.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f17" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23176b58'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EMM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill: var(--muted)"/>
+    </marker>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="container nav-wrap">
+    <a class="brand" href="../index.html" aria-label="Mickey Mpofu — home">MM<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#courses">Courses</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<main class="container">
+
+  <a class="back-link" href="../index.html#projects">All projects</a>
+
+  <header class="project-hero">
+    <p class="eyebrow">C++ · Image processing · CLI</p>
+    <h1>Sliding Puzzle Generator</h1>
+    <p class="hook">
+      A command-line tool that turns a greyscale image into a valid sliding-tile puzzle,
+      generates random playable moves, and saves each state as an image.
+    </p>
+    <div class="project-meta">
+      <span class="course-tag">CSC3022F · 2025</span>
+      <div class="tags">
+        <span>C++</span><span>Make</span><span>CLI</span>
+      </div>
+    </div>
+    <div class="project-actions">
+      <a class="button primary" href="https://github.com/micjo134/Sliding-Puzzle-Generator" target="_blank" rel="noopener noreferrer">View source code ↗</a>
+    </div>
+  </header>
+
+  <div class="project-content">
+
+    <section class="pc-section">
+      <h2>Problem</h2>
+      <p>
+        Turning a static image into a shuffled sliding puzzle sounds simple, but a random
+        shuffle can produce an unsolvable board — or place the empty square in a spot that
+        makes the first move trivial. The puzzle has to be both random and valid.
+      </p>
+    </section>
+
+    <section class="pc-section">
+      <h2>Solution</h2>
+      <p>
+        The image is split into a grid of tiles with one empty square. Valid moves are generated
+        by simulating a random walk on the empty square, so the resulting puzzle is always
+        solvable. Each state is saved as an image, and the tool exposes command-line options
+        for tile count and move count.
+      </p>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 220" role="img" aria-labelledby="dg-sp-title">
+          <title id="dg-sp-title">Image is split into tiles, shuffled with valid moves, and saved as a puzzle state.</title>
+          <rect class="dg-box" x="30" y="60" width="130" height="100" rx="12"/>
+          <text class="dg-label" x="95" y="48" text-anchor="middle">input image</text>
+          <path class="dg-grid" d="M73 60 V160 M116 60 V160"/>
+          <path class="dg-grid" d="M30 93 H160 M30 126 H160"/>
+
+          <path class="dg-line" d="M176 110 H220" marker-end="url(#arrow)"/>
+          <text class="dg-label" x="198" y="98" text-anchor="middle">split</text>
+
+          <rect class="dg-box-accent" x="240" y="40" width="160" height="140" rx="12"/>
+          <text class="dg-label" x="320" y="30" text-anchor="middle">tiles + empty</text>
+          <path class="dg-grid" d="M293 40 V180 M346 40 V180"/>
+          <path class="dg-grid" d="M240 86 H400 M240 133 H400"/>
+          <text class="dg-label" x="267" y="68" text-anchor="middle">1</text>
+          <text class="dg-label" x="320" y="68" text-anchor="middle">2</text>
+          <text class="dg-label" x="373" y="68" text-anchor="middle">3</text>
+          <text class="dg-label" x="267" y="115" text-anchor="middle">4</text>
+          <text class="dg-label" x="320" y="115" text-anchor="middle">5</text>
+          <text class="dg-label" x="373" y="115" text-anchor="middle">6</text>
+          <text class="dg-label" x="267" y="161" text-anchor="middle">7</text>
+          <text class="dg-label" x="320" y="161" text-anchor="middle">8</text>
+          <text class="dg-label" x="373" y="161" text-anchor="middle">·</text>
+
+          <path class="dg-line" d="M416 110 H460" marker-end="url(#arrow)"/>
+          <text class="dg-label" x="438" y="98" text-anchor="middle">valid moves</text>
+
+          <rect class="dg-box" x="480" y="60" width="200" height="100" rx="12"/>
+          <text class="dg-label" x="580" y="48" text-anchor="middle">saved states</text>
+          <path class="dg-grid" d="M513 60 V160 M546 60 V160 M579 60 V160 M612 60 V160 M645 60 V160"/>
+          <path class="dg-grid" d="M480 93 H680 M480 126 H680"/>
+        </svg>
+        <figcaption>Tiles are split, shuffled with valid moves only, and every state is written out as an image.</figcaption>
+      </figure>
+    </section>
+
+    <section class="pc-section">
+      <h2>Challenges &amp; learnings</h2>
+      <p>
+        Generating valid moves was the interesting part. A uniform random permutation of tiles
+        can produce an unsolvable puzzle, so I generated moves from the empty square instead —
+        each move is a legal slide, so the final state is guaranteed solvable by construction.
+      </p>
+      <p>
+        I also learned that command-line tools need clear output: each saved state is written
+        with an index so a user can see the whole sequence without opening every file.
+      </p>
+    </section>
+
+    <section class="pc-section">
+      <h2>Impact &amp; results</h2>
+      <p>
+        The tool produces a valid puzzle from any greyscale image, generates a configurable
+        number of random moves, and writes each puzzle state as a separate image plus a
+        summary image.
+      </p>
+    </section>
+  </div>
+
+  <nav class="project-nav" aria-label="Project navigation">
+    <a class="prev" href="components.html">
+      <span>Previous project</span>
+      <strong>← Connected Component Finder</strong>
+    </a>
+    <a class="next" href="blockade.html">
+      <span>Next project</span>
+      <strong>Blockade Board Game →</strong>
+    </a>
+  </nav>
+
+  <footer>
+    <span>© <span id="year"></span> Mickey Mpofu</span>
+
+  </footer>
+</main>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

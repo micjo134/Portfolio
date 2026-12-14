@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Networked Battleship — Mickey Mpofu</title>
+<meta name="description" content="Case study: a two-player networked Battleship game built on a client-server TCP architecture with a PyQt5 interface.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f17" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23176b58'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EMM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill: var(--muted)"/>
+    </marker>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="container nav-wrap">
+    <a class="brand" href="../index.html" aria-label="Mickey Mpofu — home">MM<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#courses">Courses</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<main class="container">
+
+  <a class="back-link" href="../index.html#projects">All projects</a>
+
+  <header class="project-hero">
+    <p class="eyebrow">Networking · Team project</p>
+    <h1>Networked Battleship</h1>
+    <p class="hook">
+      A two-player Battleship game for players on separate devices, built on a client-server
+      architecture over TCP with a PyQt5 interface.
+    </p>
+    <div class="project-meta">
+      <span class="course-tag">CSC1011H · 2023</span>
+      <div class="tags">
+        <span>Python</span><span>PyQt5</span><span>TCP sockets</span>
+      </div>
+    </div>
+    <div class="project-actions">
+      <a class="button primary" href="https://github.com/micjo134/battleship" target="_blank" rel="noopener noreferrer">View source code ↗</a>
+    </div>
+  </header>
+
+  <div class="project-content">
+
+    <section class="pc-section">
+      <h2>Problem</h2>
+      <p>
+        Two players on different machines need a shared game state, turn order, and a way to
+        handle one side disconnecting. That is a small distributed-systems problem disguised as
+        a board game.
+      </p>
+    </section>
+
+    <section class="pc-section">
+      <h2>Solution</h2>
+      <p>
+        A server owns the game state. Clients send moves over TCP and receive board updates.
+        The PyQt5 interface renders the player's board and the opponent's grid.
+      </p>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 220" role="img" aria-labelledby="dg-bs-title">
+          <title id="dg-bs-title">Two clients connect to a game server over TCP.</title>
+          <rect class="dg-box" x="40" y="70" width="180" height="70" rx="14"/>
+          <text class="dg-title" x="130" y="100" text-anchor="middle">Client A</text>
+          <text class="dg-label" x="130" y="120" text-anchor="middle">PyQt5 board</text>
+
+          <rect class="dg-box-accent" x="270" y="60" width="180" height="90" rx="14"/>
+          <text class="dg-title" x="360" y="98" text-anchor="middle">Server</text>
+          <text class="dg-label" x="360" y="120" text-anchor="middle">authoritative state</text>
+
+          <rect class="dg-box" x="500" y="70" width="180" height="70" rx="14"/>
+          <text class="dg-title" x="590" y="100" text-anchor="middle">Client B</text>
+          <text class="dg-label" x="590" y="120" text-anchor="middle">PyQt5 board</text>
+
+          <path class="dg-line" d="M224 105 H266" marker-end="url(#arrow)"/>
+          <path class="dg-line" d="M454 105 H496" marker-end="url(#arrow)"/>
+
+          <text class="dg-label" x="360" y="190" text-anchor="middle">Moves and board updates travel over TCP.</text>
+        </svg>
+        <figcaption>Client-server architecture: the server is the single source of truth for the game.</figcaption>
+      </figure>
+    </section>
+
+    <section class="pc-section">
+      <h2>Challenges &amp; learnings</h2>
+      <p>
+        Keeping two clients in sync was the hard part: the server had to validate moves before
+        broadcasting them, and a disconnected client could not leave the other player waiting
+        forever. I learned that a team project needs a clear contract for who owns what.
+      </p>
+    </section>
+
+    <section class="pc-section">
+      <h2>Impact &amp; results</h2>
+      <p>
+        Two clients on separate machines can complete a game over a local network. The server
+        rejects invalid moves and keeps both boards consistent.
+      </p>
+    </section>
+  </div>
+
+  <nav class="project-nav" aria-label="Project navigation">
+    <a class="prev" href="medley.html">
+      <span>Previous project</span>
+      <strong>← Medley Relay Simulation</strong>
+    </a>
+    <a class="next" href="components.html">
+      <span>Next project</span>
+      <strong>Connected Component Finder →</strong>
+    </a>
+  </nav>
+
+  <footer>
+    <span>© <span id="year"></span> Mickey Mpofu</span>
+
+  </footer>
+</main>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

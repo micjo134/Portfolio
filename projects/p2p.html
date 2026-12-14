@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peer-to-Peer File Sharing — Mickey Mpofu</title>
+<meta name="description" content="Case study: a tracker-coordinated peer-to-peer file sharing system in Python using UDP registration, parallel TCP chunk transfer and SHA-256 verification.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f17" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23176b58'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EMM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill: var(--muted)"/>
+    </marker>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="container nav-wrap">
+    <a class="brand" href="../index.html" aria-label="Mickey Mpofu — home">MM<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#courses">Courses</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<main class="container">
+
+  <a class="back-link" href="../index.html#projects">All projects</a>
+
+  <header class="project-hero">
+    <p class="eyebrow">Networking · Distributed systems</p>
+    <h1>Peer-to-Peer File Sharing</h1>
+    <p class="hook">
+      A tracker-coordinated file-sharing system that lets peers discover each other, transfer
+      file chunks directly over TCP in parallel, and prove each chunk arrived intact.
+    </p>
+    <div class="project-meta">
+      <span class="course-tag">CSC3002F · 2025</span>
+      <div class="tags">
+        <span>Python</span><span>PyQt5</span><span>UDP / TCP</span><span>SHA-256</span>
+      </div>
+    </div>
+    <div class="project-actions">
+      <a class="button primary" href="https://github.com/micjo134/P2P-File-Transfer-System" target="_blank" rel="noopener noreferrer">View source code ↗</a>
+    </div>
+  </header>
+
+  <div class="project-content">
+
+    <section class="pc-section">
+      <h2>Problem</h2>
+      <p>
+        A single-source download is a bottleneck, and a single bad byte in a reassembled file is
+        invisible until the file fails to open. I wanted peers to find each other, share the work,
+        and verify what they received — without building a custom reliable transport.
+      </p>
+    </section>
+
+    <section class="pc-section">
+      <h2>Solution</h2>
+      <p>
+        A lightweight tracker registers peers over UDP. Peers then connect directly over TCP,
+        request chunks in parallel, and hash each chunk with SHA-256 before writing it to disk.
+        A PyQt5 interface shows peer status and transfer progress.
+      </p>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 300" role="img" aria-labelledby="dg-p2p-title">
+          <title id="dg-p2p-title">Peers register with a UDP tracker and transfer file chunks directly over TCP.</title>
+          <rect class="dg-box-accent" x="260" y="20" width="200" height="58" rx="14"/>
+          <text class="dg-title" x="360" y="44" text-anchor="middle">Tracker</text>
+          <text class="dg-label" x="360" y="62" text-anchor="middle">UDP · peer registry</text>
+
+          <rect class="dg-box" x="50" y="200" width="190" height="64" rx="14"/>
+          <text class="dg-title" x="145" y="228" text-anchor="middle">Peer A</text>
+          <text class="dg-label" x="145" y="246" text-anchor="middle">chunk store + GUI</text>
+
+          <rect class="dg-box" x="480" y="200" width="190" height="64" rx="14"/>
+          <text class="dg-title" x="575" y="228" text-anchor="middle">Peer B</text>
+          <text class="dg-label" x="575" y="246" text-anchor="middle">chunk store + GUI</text>
+
+          <path class="dg-line dg-dash" d="M145 200 C145 140 245 112 322 84" marker-end="url(#arrow)"/>
+          <path class="dg-line dg-dash" d="M575 200 C575 140 475 112 398 84" marker-end="url(#arrow)"/>
+
+          <path class="dg-line" d="M240 236 H474" marker-end="url(#arrow)"/>
+          <text class="dg-label" x="357" y="224" text-anchor="middle">TCP · chunks · SHA-256</text>
+
+          <text class="dg-label" x="360" y="292" text-anchor="middle">UDP for cheap registration and liveness; TCP for reliable chunk delivery.</text>
+        </svg>
+        <figcaption>Tracker and peer communication. UDP registration keeps the tracker simple; TCP carries the data.</figcaption>
+      </figure>
+    </section>
+
+    <section class="pc-section">
+      <h2>Challenges &amp; learnings</h2>
+      <ul>
+        <li>
+          <strong>Dead peers.</strong> UDP has no connection state, so a peer that crashes simply
+          stops answering. I added heartbeats and timeouts; liveness became a design decision
+          rather than something the transport gives you for free.
+        </li>
+        <li>
+          <strong>Integrity.</strong> A file assembled from several peers can be corrupt in one
+          place. Hashing each chunk means a bad chunk is discarded and re-requested without
+          throwing away the rest of the file.
+        </li>
+        <li>
+          <strong>Parallel transfer coordination.</strong> Multiple worker threads updating
+          progress needed a queue and a lock; the GUI is updated on the main thread.
+        </li>
+      </ul>
+    </section>
+
+    <section class="pc-section">
+      <h2>Impact &amp; results</h2>
+      <p>
+        Peers register, discover each other and exchange files as parallel chunks. Chunk-level
+        SHA-256 verification rejects corrupted chunks before they are written, so a failed transfer
+        does not silently produce a broken file. Tested with multiple peers on a local network.
+      </p>
+    </section>
+
+    <section class="pc-section">
+      <h2>Visual evidence</h2>
+      <div class="evidence-grid">
+        <figure class="mock" aria-label="Illustrative terminal output from the peer-to-peer file sharing system">
+          <div class="mock-bar"><span></span><span></span><span></span><em>p2p — terminal</em></div>
+          <pre><code>$ python tracker.py --port 5000
+[tracker] listening on udp://0.0.0.0:5000
+[tracker] peer 10.0.0.12:5100 registered
+[tracker] peer 10.0.0.15:5200 registered
+
+$ python peer.py --file report.pdf
+[peer] discovering peers via tracker...
+[peer] found 2 peers · splitting file into 32 chunks
+[peer] chunk 07/32 received · sha256 ok
+[peer] chunk 08/32 received · sha256 ok
+[peer] chunk 12/32 mismatch · re-requesting
+[peer] chunk 12/32 received · sha256 ok
+[peer] 32/32 chunks verified · file reassembled</code></pre>
+          <figcaption>Illustrative output. Replace with a real terminal recording before publishing.</figcaption>
+        </figure>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 420 220" role="img" aria-labelledby="dg-p2p-flow-title">
+            <title id="dg-p2p-flow-title">File split into chunks, verified individually, then reassembled.</title>
+            <rect class="dg-box" x="20" y="84" width="88" height="52" rx="10"/>
+            <text class="dg-title" x="64" y="114" text-anchor="middle">file</text>
+            <path class="dg-line" d="M112 110 H150" marker-end="url(#arrow)"/>
+            <rect class="dg-box-accent" x="160" y="34" width="64" height="28" rx="6"/>
+            <rect class="dg-box-accent" x="160" y="70" width="64" height="28" rx="6"/>
+            <rect class="dg-box-accent" x="160" y="106" width="64" height="28" rx="6"/>
+            <rect class="dg-box-accent" x="160" y="142" width="64" height="28" rx="6"/>
+            <text class="dg-label" x="192" y="184" text-anchor="middle">chunks</text>
+            <path class="dg-line" d="M228 90 H266" marker-end="url(#arrow)"/>
+            <text class="dg-label" x="247" y="78" text-anchor="middle">hash</text>
+            <rect class="dg-box" x="272" y="60" width="128" height="74" rx="10"/>
+            <text class="dg-title" x="336" y="90" text-anchor="middle">verify</text>
+            <text class="dg-label" x="336" y="110" text-anchor="middle">SHA-256 per chunk</text>
+            <path class="dg-line" d="M336 134 V166" marker-end="url(#arrow)"/>
+            <rect class="dg-box-accent" x="272" y="170" width="128" height="36" rx="10"/>
+            <text class="dg-label" x="336" y="193" text-anchor="middle">reassemble</text>
+          </svg>
+          <figcaption>Chunk-level verification localises failures: a bad chunk is re-requested, not the whole file.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <nav class="project-nav" aria-label="Project navigation">
+    <a class="prev" href="medley.html">
+      <span>Previous project</span>
+      <strong>← Medley Relay Simulation</strong>
+    </a>
+    <a class="next" href="battleship.html">
+      <span>Next project</span>
+      <strong>Networked Battleship →</strong>
+    </a>
+  </nav>
+
+  <footer>
+    <span>© <span id="year"></span> Mickey Mpofu</span>
+  </footer>
+</main>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

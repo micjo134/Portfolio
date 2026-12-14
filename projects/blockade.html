@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockade Board Game — Mickey Mpofu</title>
+<meta name="description" content="Case study: a Java object-oriented two-player Blockade board game with validated wall placement, pathfinding and terminal UI.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f17" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23176b58'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EMM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill: var(--muted)"/>
+    </marker>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="container nav-wrap">
+    <a class="brand" href="../index.html" aria-label="Mickey Mpofu — home">MM<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#courses">Courses</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<main class="container">
+
+  <a class="back-link" href="../index.html#projects">All projects</a>
+
+  <header class="project-hero">
+    <p class="eyebrow">Java · Object-oriented design · Personal</p>
+    <h1>Blockade Board Game</h1>
+    <p class="hook">
+      A two-player terminal game where players race across the board while placing walls to
+      block one another — with wall placement that always leaves both players a path to the goal.
+    </p>
+    <div class="project-meta">
+      <span class="course-tag">Personal · 2024</span>
+      <div class="tags">
+        <span>Java</span><span>OOP</span><span>Pathfinding</span>
+      </div>
+    </div>
+    <div class="project-actions">
+      <a class="button primary" href="https://github.com/micjo134/blockade-terminal-version" target="_blank" rel="noopener noreferrer">View source code ↗</a>
+    </div>
+  </header>
+
+  <div class="project-content">
+
+    <section class="pc-section">
+      <h2>Problem</h2>
+      <p>
+        Blockade is a race game where the walls are the point. That makes wall placement the
+        most interesting rule: a wall that completely blocks the opponent would end the game
+        in a way that isn't fun and isn't a valid move. Validating walls requires knowing
+        whether a path still exists for both players.
+      </p>
+    </section>
+
+    <section class="pc-section">
+      <h2>Solution</h2>
+      <p>
+        A candidate wall is only accepted if a breadth-first search from each player's current
+        position to their goal still finds a path after the wall is placed. Movement rules are
+        validated against the board state, and the terminal interface renders the board with
+        walls and positions.
+      </p>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 220" role="img" aria-labelledby="dg-bg-title">
+          <title id="dg-bg-title">A candidate wall is accepted only if both players still have a path to their goal.</title>
+          <rect class="dg-box" x="30" y="50" width="180" height="120" rx="12"/>
+          <text class="dg-label" x="120" y="38" text-anchor="middle">candidate wall</text>
+          <path class="dg-grid" d="M75 50 V170 M120 50 V170 M165 50 V170"/>
+          <path class="dg-grid" d="M30 90 H210 M30 130 H210"/>
+          <rect x="75" y="90" width="44" height="40" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text class="dg-label" x="97" y="116" text-anchor="middle">wall?</text>
+
+          <path class="dg-line" d="M226 110 H266" marker-end="url(#arrow)"/>
+          <text class="dg-label" x="246" y="98" text-anchor="middle">BFS</text>
+
+          <rect class="dg-box" x="282" y="50" width="180" height="120" rx="12"/>
+          <text class="dg-label" x="372" y="38" text-anchor="middle">path check</text>
+          <text class="dg-label" x="372" y="90" text-anchor="middle">player 1 → goal</text>
+          <text class="dg-label" x="372" y="112" text-anchor="middle">player 2 → goal</text>
+          <text class="dg-label" x="372" y="140" text-anchor="middle">both reachable?</text>
+
+          <path class="dg-line" d="M478 110 H518" marker-end="url(#arrow)"/>
+          <rect class="dg-box-accent" x="534" y="60" width="150" height="100" rx="12"/>
+          <text class="dg-label" x="609" y="100" text-anchor="middle">accept / reject</text>
+          <text class="dg-label" x="609" y="126" text-anchor="middle">terminal UI</text>
+        </svg>
+        <figcaption>A wall is only valid if both players still have a path to the goal — checked with BFS.</figcaption>
+      </figure>
+    </section>
+
+    <section class="pc-section">
+      <h2>Challenges &amp; learnings</h2>
+      <p>
+        The interesting part was the wall validation. A naive rule like "adjacent walls are
+        fine" lets a player build a trap, and a naive "no walls next to each other" rule is too
+        restrictive. The right rule is reachability, and that requires a search — which meant
+        the game logic had to be able to simulate a candidate wall without mutating the actual
+        board.
+      </p>
+      <p>
+        I learned that separation of concerns pays off. Once movement, wall validation and
+        rendering were separate, each piece could be tested on its own.
+      </p>
+    </section>
+
+    <section class="pc-section">
+      <h2>Impact &amp; results</h2>
+      <p>
+        Two players can complete a game in the terminal. Invalid wall placements are rejected
+        with an explanation, and the game never enters a state where a player cannot reach
+        the goal.
+      </p>
+    </section>
+  </div>
+
+  <nav class="project-nav" aria-label="Project navigation">
+    <a class="prev" href="sliding.html">
+      <span>Previous project</span>
+      <strong>← Sliding Puzzle Generator</strong>
+    </a>
+    <a class="next" href="p2p.html">
+      <span>Back to start</span>
+      <strong>Peer-to-Peer File Sharing →</strong>
+    </a>
+  </nav>
+
+  <footer>
+    <span>© <span id="year"></span> Mickey Mpofu</span>
+  </footer>
+</main>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

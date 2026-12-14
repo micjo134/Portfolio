@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio of Mickey Mpofu — Computer Science and Computer Engineering student at the University of Cape Town. Projects in Java, Python and C++, experience, awards and contact details.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f17" media="(prefers-color-scheme: dark)">
+<title>Mickey Mpofu — Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container nav-wrap">
+    <a class="brand" href="#home" aria-label="Mickey Mpofu — home">MM<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="#courses">Courses</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<main class="container" id="home">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Computer Science · Cape Town, South Africa</p>
+      <h1>Hi, I'm Mickey<span>.</span></h1>
+      <p class="intro">
+        I'm a final-year Computer Science and Computer Engineering student at the University of
+        Cape Town. I build practical software and enjoy understanding the systems behind it —
+        networks, threads, file integrity, and the details that decide whether something
+        actually works.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="#projects">Explore my work <span aria-hidden="true">&nbsp;↗</span></a>
+        <a class="button" href="https://github.com/micjo134" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="button" href="https://www.linkedin.com/in/mickey-mpofu" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </div>
+
+    <aside class="profile-card" aria-label="Profile overview">
+      <span class="small-label">At a glance</span>
+      <h2>Curious by nature.</h2>
+      <div class="profile-rule"></div>
+      <div class="profile-line"><span>Studying</span><strong>BSc · CS &amp; Computer Engineering</strong></div>
+      <div class="profile-line"><span>University</span><strong>University of Cape Town</strong></div>
+      <div class="profile-line"><span>Languages</span><strong>Java · Python</strong></div>
+      <div class="profile-line"><span>Focus</span><strong>Systems · Networks · Algorithms</strong></div>
+    </aside>
+  </header>
+
+  <!-- ================= HIGHLIGHTS (empty, lines kept) ================= -->
+  <ul class="highlights" aria-hidden="true">
+    <li class="highlight"></li>
+    <li class="highlight"></li>
+    <li class="highlight"></li>
+  </ul>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h2>Projects</h2>
+      </div>
+    </div>
+
+    <div class="project-grid">
+      <article class="project" id="project-battleship">
+        <div class="project-top">
+          <span class="project-type">Networking · Team</span>
+          <span class="course-tag">CSC1011H</span>
+        </div>
+        <h3><a href="projects/battleship.html">Networked Battleship</a></h3>
+        <p>A two-player Battleship game built for players on separate devices, using a client-server architecture.</p>
+        <ul>
+          <li>Set up the server connection and network communication.</li>
+          <li>Collaborated on player moves, board display and interface design.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>PyQt5</span><span>TCP sockets</span></div>
+        <a class="project-link" href="projects/battleship.html">Read case study <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="project" id="project-medley">
+        <div class="project-top">
+          <span class="project-type">Concurrency · Simulation</span>
+          <span class="course-tag">CSC2002S</span>
+        </div>
+        <h3><a href="projects/medley.html">Medley Relay Simulation</a></h3>
+        <p>A multithreaded swimming relay simulation focused on coordinating concurrent teams and preventing synchronization issues.</p>
+        <ul>
+          <li>Coordinated swimmer threads across 10 teams and enforced stroke order.</li>
+          <li>Used barriers, atomic variables and wait/notify for synchronization.</li>
+          <li>Locked grid blocks in a consistent order to prevent deadlock.</li>
+        </ul>
+        <div class="tags"><span>Java</span><span>Multithreading</span><span>Concurrency</span></div>
+        <a class="project-link" href="projects/medley.html">Read case study <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="project" id="project-p2p">
+        <div class="project-top">
+          <span class="project-type">Networking · Distributed systems</span>
+          <span class="course-tag">CSC3002F</span>
+        </div>
+        <h3><a href="projects/p2p.html">Peer-to-Peer File Sharing</a></h3>
+        <p>A peer-to-peer file transfer system using a tracker to register peers and coordinate direct file transfers.</p>
+        <ul>
+          <li>Registered peers over UDP and dropped peers that stopped responding.</li>
+          <li>Transferred file chunks directly between peers over TCP in parallel.</li>
+          <li>Verified downloaded chunks with SHA-256 and added a graphical interface.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>PyQt5</span><span>UDP / TCP</span><span>SHA-256</span></div>
+        <a class="project-link" href="projects/p2p.html">Read case study <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="project" id="project-components">
+        <div class="project-top">
+          <span class="project-type">C++ · Algorithms</span>
+          <span class="course-tag">CSC3022F</span>
+        </div>
+        <h3><a href="projects/components.html">Connected Component Finder</a></h3>
+        <p>An image-processing program that identifies connected regions in PGM and PPM images.</p>
+        <ul>
+          <li>Used breadth-first search to identify connected components.</li>
+          <li>Implemented copy and move constructors and assignment operators.</li>
+          <li>Added size filtering, bounding boxes and unit tests.</li>
+        </ul>
+        <div class="tags"><span>C++</span><span>Make</span><span>BFS</span></div>
+        <a class="project-link" href="projects/components.html">Read case study <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="project" id="project-sliding">
+        <div class="project-top">
+          <span class="project-type">C++ · Image processing</span>
+          <span class="course-tag">CSC3022F</span>
+        </div>
+        <h3><a href="projects/sliding.html">Sliding Puzzle Generator</a></h3>
+        <p>A command-line application that turns a greyscale image into a sliding-tile puzzle.</p>
+        <ul>
+          <li>Split images into a grid of tiles with an empty square.</li>
+          <li>Generated valid random moves and saved each puzzle state as an image.</li>
+          <li>Added command-line options and a summary image.</li>
+        </ul>
+        <div class="tags"><span>C++</span><span>Make</span><span>CLI</span></div>
+        <a class="project-link" href="projects/sliding.html">Read case study <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="project" id="project-blockade">
+        <div class="project-top">
+          <span class="project-type">Java · Object-oriented design</span>
+          <span class="course-tag">Personal</span>
+        </div>
+        <h3><a href="projects/blockade.html">Blockade Board Game</a></h3>
+        <p>A two-player terminal game where players race across the board while placing walls to block one another.</p>
+        <ul>
+          <li>Implemented movement and wall placement rules.</li>
+          <li>Validated wall placements to ensure neither player can be completely blocked from reaching the goal.</li>
+        </ul>
+        <div class="tags"><span>Java</span><span>OOP</span><span>Pathfinding</span></div>
+        <a class="project-link" href="projects/blockade.html">Read case study <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= COURSES TIMELINE ================= -->
+  <section id="courses">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Academic journey</p>
+        <h2>Computer Science Courses</h2>
+      </div>
+    </div>
+
+    <div class="course-timeline">
+      <div class="course-node right">
+        <div class="course-card">
+          <span class="course-year">2025</span>
+          <h3>CSC3003S</h3>
+          <h4>Advanced Programming and Algorithms</h4>
+          <p>Software development, functional programming and the theory of algorithms, including complexity analysis.</p>
+        </div>
+      </div>
+
+      <div class="course-node left">
+        <div class="course-card">
+          <span class="course-year">2025</span>
+          <h3>CSC3022F</h3>
+          <h4>C++ and Machine Learning</h4>
+          <p>Modern C++: pointers, streams, RAII, operator overloading, templates, the standard library and move semantics, alongside machine learning.</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <a href="projects/components.html" class="course-project-btn">Connected Component Finder ↗</a>
+            <a href="projects/sliding.html" class="course-project-btn">Sliding Puzzle Generator ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-node right">
+        <div class="course-card">
+          <span class="course-year">2025</span>
+          <h3>CSC3002F</h3>
+          <h4>Networks and Operating Systems</h4>
+          <p>Network layers, network security, and the structure and function of operating systems.</p>
+          <a href="projects/p2p.html" class="course-project-btn">Peer-to-Peer File Sharing ↗</a>
+        </div>
+      </div>
+
+      <div class="course-node left">
+        <div class="course-card">
+          <span class="course-year">2024</span>
+          <h3>CSC2002S</h3>
+          <h4>Computer Science 2002</h4>
+          <p>Concurrent and parallel computing in Java, computer architecture, theory of computing, and ethics in the profession.</p>
+          <a href="projects/medley.html" class="course-project-btn">Medley Relay Simulation ↗</a>
+        </div>
+      </div>
+
+      <div class="course-node right">
+        <div class="course-card">
+          <span class="course-year">2024</span>
+          <h3>CSC2001F</h3>
+          <h4>Computer Science 2001</h4>
+          <p>Data structures and algorithms in Java on Unix: AVL and B-trees, graph traversal, spanning trees, hashing, priority queues and relational database design.</p>
+        </div>
+      </div>
+
+      <div class="course-node left">
+        <div class="course-card">
+          <span class="course-year">2023</span>
+          <h3>CSC1011H</h3>
+          <h4>Computer Science 1011</h4>
+          <p>Further Python, then object-oriented design and programming in Java: UML, lists, stacks, queues and GUI programming.</p>
+          <a href="projects/battleship.html" class="course-project-btn">Networked Battleship ↗</a>
+        </div>
+      </div>
+
+      <div class="course-node right">
+        <div class="course-card">
+          <span class="course-year">2022</span>
+          <h3>CSC1010H</h3>
+          <h4>Computer Science 1010</h4>
+          <p>Problem solving and Python programming: algorithms, sorting and searching, complexity, testing and debugging, number systems and logic gates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">What I've been part of</p>
+        <h2>Experience</h2>
+      </div>
+    </div>
+    <div class="timeline">
+      <article class="timeline-item">
+        <div class="date">April 2026</div>
+        <div>
+          <h3>Standard Bank South Africa · UNIHACK</h3>
+          <p>Selected participant in a 48-hour team hackathon. Helped develop Serenity, a digital wellness app for university students, contributing to AI-powered wellness, mood-tracking and mindfulness features.</p>
+        </div>
+      </article>
+      <article class="timeline-item">
+        <div class="date">Jan – Feb 2026</div>
+        <div>
+          <h3>QuantifyYourFuture Virtual Internship · Powered by SAGEA</h3>
+          <p>Worked on data-analysis projects involving problem framing, exploration, modelling, interpretation and visualisation. Collaborated in teams to develop and present data-driven solutions.</p>
+        </div>
+      </article>
+      <article class="timeline-item">
+        <div class="date">Nov – Dec 2024</div>
+        <div>
+          <h3>Moshal Scholarship Hackathon</h3>
+          <p>Collaborated with medical and commerce students on a solution for managing chronic diseases in rural South Africa. Contributed to modelling the system architecture, data flow and user interactions.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section id="education">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Academic background</p>
+        <h2>Education</h2>
+      </div>
+    </div>
+
+    <article class="education-card">
+      <p class="eyebrow">University of Cape Town</p>
+      <h3>BSc · Computer Science and Computer Engineering</h3>
+      <p>Undergraduate studies covering software development, algorithms, data structures, networking, operating systems, concurrent and parallel programming, machine learning and embedded systems.</p>
+      <div class="education-meta">
+        <span>Moshal Scholarship</span>
+        <span>Dean's List · 2023</span>
+        <span>CSC1011H Class Medal</span>
+      </div>
+      <div class="coursework">
+        <h4>Other relevant coursework</h4>
+        <ul>
+          <li>Mathematics 1005 &amp; 1006</li>
+          <li>Discrete Mathematics</li>
+          <li>Principles of Physics A</li>
+          <li>General Physics B</li>
+          <li>Introductory Statistics</li>
+          <li>Systems Analysis</li>
+          <li>Systems Design &amp; Development</li>
+          <li>Intro to Electrical Engineering</li>
+          <li>Intro to Electronics</li>
+          <li>Embedded Systems I (C &amp; Microcontrollers)</li>
+          <li>Embedded Systems II</li>
+        </ul>
+      </div>
+    </article>
+
+    <div class="timeline" style="margin-top: 18px;">
+      <article class="timeline-item">
+        <div class="date">2017 – 2021</div>
+        <div>
+          <h3>Sophumelela High School</h3>
+          <p>National Senior Certificate. Top 3 achiever with 82% overall; top achiever in Life Science (94%) and Physical Science (91%).</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Background &amp; direction</p>
+        <h2>About</h2>
+      </div>
+      <p class="section-note">Who I am, what I enjoy building, and what I'm looking for.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>
+          I'm a Computer Science and Computer Engineering student at the University of Cape Town
+          with an interest in software development and computer systems.
+        </p>
+        <p>
+          I enjoy turning ideas into practical software, particularly projects that involve
+          understanding how systems work, solving technical problems and developing solutions with
+          others. Through my academic and personal projects, I've gained experience in Java, Python
+          and C++, working with areas such as networking, concurrency, algorithms and
+          object-oriented design.
+        </p>
+        <p>
+          I'm looking forward to applying what I've learned in a professional environment,
+          developing my software engineering skills and contributing to projects that solve
+          meaningful problems.
+        </p>
+        <p>
+          Outside of coursework, I've taken part in hackathons and a virtual data internship, and
+          I play table tennis and chess.
+        </p>
+      </div>
+
+      <aside class="toolkit" aria-label="Technical toolkit">
+        <h3>Toolkit</h3>
+        <ul class="toolkit-list">
+          <li><span>Languages</span><strong>Java · Python</strong></li>
+          <li><span>Core concepts</span><strong>OOP · Data structures · Algorithms</strong></li>
+          <li><span>Systems</span><strong>Networking · TCP/UDP · Concurrency</strong></li>
+          <li><span>Tools</span><strong>Git</strong></li>
+          <li><span>Currently</span><strong>Final-year BSc · open to graduate roles</strong></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="principles">
+      <article class="principle">
+        <h3>Technical depth</h3>
+        <p>I want to understand the systems I build, not just the languages I used to build them.</p>
+      </article>
+      <article class="principle">
+        <h3>Ownership</h3>
+        <p>On team projects, I make my individual contribution clear — what I owned and what I didn't.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="contact-band">
+      <p class="eyebrow">Let's connect</p>
+      <h2>Have an opportunity<br>or a project in mind?</h2>
+      <p>I'm open to connecting about graduate opportunities, internships and interesting software projects.</p>
+      <div class="contact-row">
+        <span class="email" id="email">Mickeympofu134@gmail.com</span>
+        <button class="button" id="copy-email" type="button">Copy email</button>
+        <a class="button" href="https://www.linkedin.com/in/mickey-mpofu" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a class="button" href="https://github.com/micjo134" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> Mickey Mpofu</span>
+  </footer>
+</main>
+
+<script src="script.js" defer></script>
+</body>
+</html>

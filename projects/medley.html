@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medley Relay Simulation — Mickey Mpofu</title>
+<meta name="description" content="Case study: a multithreaded Java swimming relay simulation with CyclicBarrier, ordered locks and atomic counters, built to avoid deadlock and race conditions.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f17" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23176b58'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EMM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill: var(--muted)"/>
+    </marker>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="container nav-wrap">
+    <a class="brand" href="../index.html" aria-label="Mickey Mpofu — home">MM<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#courses">Courses</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<main class="container">
+
+  <a class="back-link" href="../index.html#projects">All projects</a>
+
+  <header class="project-hero">
+    <p class="eyebrow">Concurrency · Simulation</p>
+    <h1>Medley Relay Simulation</h1>
+    <p class="hook">
+      A multithreaded swimming relay simulation: ten teams of swimmer threads share a grid,
+      must swim their strokes in order, and must never deadlock each other out of it.
+    </p>
+    <div class="project-meta">
+      <span class="course-tag">CSC2002S · 2024</span>
+      <div class="tags">
+        <span>Java</span><span>Threads</span><span>CyclicBarrier</span><span>Atomics</span>
+      </div>
+    </div>
+    <div class="project-actions">
+      <a class="button primary" href="https://github.com/micjo134/Medley-Simulation-Swim-Relay-Race-Simulation" target="_blank" rel="noopener noreferrer">View source code ↗</a>
+    </div>
+  </header>
+
+  <div class="project-content">
+
+    <section class="pc-section">
+      <h2>Problem</h2>
+      <p>
+        Concurrent teams contending for the same grid is exactly the setup where deadlock and
+        race conditions appear. The simulation had to enforce stroke order, coordinate ten teams
+        at once, and still finish reliably.
+      </p>
+    </section>
+
+    <section class="pc-section">
+      <h2>Solution</h2>
+      <p>
+        Each team runs a set of swimmer threads. A <code>CyclicBarrier</code> per team enforces
+        stroke order; grid blocks are locked in one global order; an <code>AtomicInteger</code>
+        tracks finishing order.
+      </p>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 300" role="img" aria-labelledby="dg-medley-title">
+          <title id="dg-medley-title">Ten teams of swimmer threads synchronise at a barrier before using a shared grid with ordered locks.</title>
+          <rect class="dg-box" x="30" y="50" width="250" height="200" rx="14"/>
+          <text class="dg-label" x="155" y="76" text-anchor="middle">swimmer threads</text>
+
+          <text class="dg-label" x="45" y="104">Team 1</text>
+          <circle class="dg-box-accent" cx="110" cy="100" r="8"/>
+          <circle class="dg-box-accent" cx="145" cy="100" r="8"/>
+          <circle class="dg-box-accent" cx="180" cy="100" r="8"/>
+          <circle class="dg-box-accent" cx="215" cy="100" r="8"/>
+
+          <text class="dg-label" x="45" y="154">Team 2</text>
+          <circle class="dg-box-accent" cx="110" cy="150" r="8"/>
+          <circle class="dg-box-accent" cx="145" cy="150" r="8"/>
+          <circle class="dg-box-accent" cx="180" cy="150" r="8"/>
+          <circle class="dg-box-accent" cx="215" cy="150" r="8"/>
+
+          <text class="dg-label" x="45" y="204">Team 10</text>
+          <circle class="dg-box-accent" cx="110" cy="200" r="8"/>
+          <circle class="dg-box-accent" cx="145" cy="200" r="8"/>
+          <circle class="dg-box-accent" cx="180" cy="200" r="8"/>
+          <circle class="dg-box-accent" cx="215" cy="200" r="8"/>
+
+          <path class="dg-line dg-dash" d="M350 30 V285"/>
+          <text class="dg-label" x="350" y="22" text-anchor="middle">barrier</text>
+
+          <path class="dg-line" d="M280 150 H340" marker-end="url(#arrow)"/>
+          <path class="dg-line" d="M360 150 H415" marker-end="url(#arrow)"/>
+
+          <rect class="dg-box" x="420" y="90" width="250" height="120" rx="14"/>
+          <text class="dg-label" x="545" y="78" text-anchor="middle">shared grid · ordered locks</text>
+          <path class="dg-grid" d="M470 95 V205 M520 95 V205 M570 95 V205 M620 95 V205"/>
+          <path class="dg-grid" d="M425 130 H665 M425 170 H665"/>
+
+          <text class="dg-label" x="360" y="292" text-anchor="middle">Blocks are always locked in the same order, so two swimmers cannot deadlock.</text>
+        </svg>
+        <figcaption>CyclicBarrier enforces stroke order per team; a global lock order prevents circular waits.</figcaption>
+      </figure>
+    </section>
+
+    <section class="pc-section">
+      <h2>Challenges &amp; learnings</h2>
+      <ul>
+        <li>
+          <strong>Intermittent freeze.</strong> Two swimmers would each hold one block and wait
+          for the other. Diagnosed as a circular wait and fixed with a global lock order —
+          row by row, left to right, released in reverse.
+        </li>
+        <li>
+          <strong>Stroke order.</strong> My first version polled a flag, which burned CPU and
+          occasionally produced wrong results. A per-team barrier was simpler and correct.
+        </li>
+        <li>
+          <strong>Finish counter.</strong> A plain <code>int</code> updated by many threads was
+          a race. An <code>AtomicInteger</code> made the increment safe — but only because the
+          update is a single operation.
+        </li>
+      </ul>
+    </section>
+
+    <section class="pc-section">
+      <h2>Impact &amp; results</h2>
+      <p>
+        The simulation completes without deadlock or race conditions across ten teams, with
+        stroke order enforced and the grid consistent at the end of a run. Repeated runs are
+        used to check for intermittent failures.
+      </p>
+    </section>
+
+    <section class="pc-section">
+      <h2>Visual evidence</h2>
+      <div class="evidence-grid">
+        <figure class="mock" aria-label="Illustrative simulation log">
+          <div class="mock-bar"><span></span><span></span><span></span><em>medley — simulation log</em></div>
+          <pre><code>[sim] teams=10 · swimmers per team=4
+[sim] team 1  stroke 1/4 complete
+[sim] team 4  stroke 1/4 complete
+[sim] team 7  stroke 1/4 complete
+[sim] team 1  stroke 2/4 complete
+...
+[sim] team 10 stroke 4/4 complete
+[sim] all teams finished · grid consistent · no deadlock detected</code></pre>
+          <figcaption>Illustrative simulation log. Replace with a real recording.</figcaption>
+        </figure>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 420 220" role="img" aria-labelledby="dg-medley-flow-title">
+            <title id="dg-medley-flow-title">Swimmer threads pass a barrier, acquire ordered locks, move on the grid, and update finish counters.</title>
+            <rect class="dg-box-accent" x="20" y="80" width="90" height="56" rx="10"/>
+            <text class="dg-title" x="65" y="112" text-anchor="middle">swimmer</text>
+            <path class="dg-line" d="M114 108 H146" marker-end="url(#arrow)"/>
+            <rect class="dg-box" x="150" y="80" width="90" height="56" rx="10"/>
+            <text class="dg-title" x="195" y="106" text-anchor="middle">barrier</text>
+            <text class="dg-label" x="195" y="124" text-anchor="middle">stroke order</text>
+            <path class="dg-line" d="M244 108 H276" marker-end="url(#arrow)"/>
+            <rect class="dg-box" x="280" y="80" width="110" height="56" rx="10"/>
+            <text class="dg-title" x="335" y="106" text-anchor="middle">ordered locks</text>
+            <text class="dg-label" x="335" y="124" text-anchor="middle">grid blocks</text>
+            <path class="dg-line" d="M335 140 V166" marker-end="url(#arrow)"/>
+            <rect class="dg-box-accent" x="280" y="170" width="110" height="36" rx="10"/>
+            <text class="dg-label" x="335" y="193" text-anchor="middle">atomic finish</text>
+          </svg>
+          <figcaption>Each swimmer passes the team barrier before acquiring grid locks in a fixed order.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <nav class="project-nav" aria-label="Project navigation">
+    <a class="prev" href="p2p.html">
+      <span>Previous project</span>
+      <strong>← Peer-to-Peer File Sharing</strong>
+    </a>
+    <a class="next" href="battleship.html">
+      <span>Next project</span>
+      <strong>Networked Battleship →</strong>
+    </a>
+  </nav>
+
+  <footer>
+    <span>© <span id="year"></span> Mickey Mpofu</span>
+  </footer>
+</main>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
